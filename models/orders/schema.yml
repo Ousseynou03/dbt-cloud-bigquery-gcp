@@ -1,0 +1,20 @@
+version: 2
+
+sources:
+  - name: bigquery_source
+    schema: staging
+    tables:
+      - name: orders
+models:
+  - name: transformed_orders
+    description: "Staging model for orders data with cleaned and standardized fields"
+
+    columns:
+      - name: order_id
+        description: "Unique identifier of the order"
+        tests:
+          - not_null
+          - unique
+    config: 
+      materialized: table
+      alias: orders_rpt
